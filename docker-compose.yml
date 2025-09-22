@@ -120,6 +120,19 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+  fastapi-gateway:
+    build: ./services/fastapi-gateway
+    container_name: flowxify-fastapi-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    networks:
+      - backend
+    environment:
+      - TZ=${TZ}
+    depends_on:
+      - n8n-main
+      - activepieces
 
 networks:
   backend:
