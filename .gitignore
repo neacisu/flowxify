@@ -8,3 +8,4 @@ __pycache__/
 .idea/
 # Backup files
 *.bundle
+docker-compose.yml.bak-*
