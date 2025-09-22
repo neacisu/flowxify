@@ -34,7 +34,7 @@ services:
       timeout: 5s
       retries: 5
   n8n-main:
-    image: n8nio/n8n:${N8N_VERSION}
+    image: n8nio/n8n:1.58.0
     container_name: ${COMPOSE_PROJECT_NAME}-n8n-main
     restart: unless-stopped
     ports:
@@ -62,9 +62,8 @@ services:
       redis:
         condition: service_healthy
   n8n-worker:
-    image: n8nio/n8n:${N8N_VERSION}
+    image: n8nio/n8n:1.58.0
     command: n8n worker
-    container_name: ${COMPOSE_PROJECT_NAME}-n8n-worker
     restart: unless-stopped
     networks:
       - backend
@@ -89,7 +88,7 @@ services:
       n8n-main:
         condition: service_started
   activepieces:
-    image: activepieces/activepieces:${AP_VERSION}
+    image: activepieces/activepieces:0.44.0
     container_name: ${COMPOSE_PROJECT_NAME}-activepieces
     restart: unless-stopped
     ports:
