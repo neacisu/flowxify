@@ -88,6 +88,38 @@ services:
     depends_on:
       n8n-main:
         condition: service_started
+  activepieces:
+    image: activepieces/activepieces:${AP_VERSION}
+    container_name: ${COMPOSE_PROJECT_NAME}-activepieces
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    networks:
+      - backend
+    volumes:
+      - activepieces_data:/root/.activepieces
+    environment:
+      - AP_ENCRYPTION_KEY=${AP_ENCRYPTION_KEY}
+      - AP_JWT_SECRET=${AP_JWT_SECRET}
+      - AP_DB_TYPE=POSTGRES
+      - AP_POSTGRES_DATABASE=${AP_POSTGRES_DATABASE}
+      - AP_POSTGRES_HOST=${AP_POSTGRES_HOST}
+      - AP_POSTGRES_PASSWORD=${AP_POSTGRES_PASSWORD}
+      - AP_POSTGRES_PORT=${AP_POSTGRES_PORT}
+      - AP_POSTGRES_USERNAME=${AP_POSTGRES_USERNAME}
+      - AP_QUEUE_MODE=REDIS
+      - AP_REDIS_HOST=${AP_REDIS_HOST}
+      - AP_REDIS_PORT=${AP_REDIS_PORT}
+      - AP_REDIS_PASSWORD=${AP_REDIS_PASSWORD}
+      - AP_FRONTEND_URL=${AP_FRONTEND_URL}
+      - AP_WEBHOOK_URL=${AP_WEBHOOK_URL}
+      - AP_EXECUTION_MODE=${AP_EXECUTION_MODE}
+      - TZ=${TZ}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
 networks:
   backend:
