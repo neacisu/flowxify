@@ -61,6 +61,33 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+  n8n-worker:
+    image: n8nio/n8n:${N8N_VERSION}
+    command: n8n worker
+    container_name: ${COMPOSE_PROJECT_NAME}-n8n-worker
+    restart: unless-stopped
+    networks:
+      - backend
+    volumes:
+      - n8n_data:/home/node/.n8n
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=${POSTGRES_DB_N8N}
+      - DB_POSTGRESDB_USER=${POSTGRES_USER}
+      - DB_POSTGRESDB_PASSWORD=${POSTGRES_PASSWORD}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - EXECUTIONS_MODE=${EXECUTIONS_MODE}
+      - QUEUE_BULL_REDIS_HOST=${QUEUE_BULL_REDIS_HOST}
+      - QUEUE_BULL_REDIS_PORT=${QUEUE_BULL_REDIS_PORT}
+      - QUEUE_BULL_REDIS_PASSWORD=${QUEUE_BULL_REDIS_PASSWORD}
+      - TZ=${TZ}
+    deploy:
+      replicas: 2
+    depends_on:
+      n8n-main:
+        condition: service_started
 
 networks:
   backend:
